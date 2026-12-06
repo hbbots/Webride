@@ -1,0 +1,6 @@
+{
+  "name": "RIDER X",
+  "description": "AI-powered smart riding companion, TFT digital instrument cluster, Kerala AI camera radar, and turn-by-turn navigation for Indian riders.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

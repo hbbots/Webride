@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --rx-bg: #050810;
+  --rx-surface: #0b1120;
+  --rx-surface-2: #111a2e;
+  --rx-border: rgba(148, 163, 184, 0.16);
+  --rx-text: #f8fafc;
+  --rx-muted: #94a3b8;
+  --rx-accent: #00e5ff;
+  --rx-accent-2: #3b82f6;
+  --rx-glow: rgba(0, 229, 255, 0.28);
+  --rx-neon-intensity: 0.7;
+  --rx-anim-speed: 1;
+}
+
+body {
+  background-color: var(--rx-bg);
+  color: var(--rx-text);
+  font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: 'Orbitron', 'Rajdhani', sans-serif;
+}
+
+.font-mono-telemetry {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.rx-panel {
+  background-color: var(--rx-surface);
+  border: 1px solid var(--rx-border);
+  color: var(--rx-text);
+}
+
+.rx-surface-2 {
+  background-color: var(--rx-surface-2);
+  border: 1px solid var(--rx-border);
+}
+
+.rx-accent-glow {
+  box-shadow: 0 0 calc(24px * var(--rx-neon-intensity)) var(--rx-glow);
+}
+
+/* Custom Leaflet dark/cockpit tile & attribution integration */
+.leaflet-container {
+  background: var(--rx-bg);
+  font-family: 'Rajdhani', system-ui, sans-serif;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 8, 16, 0.75) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+.rx-map-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(195deg) brightness(88%) contrast(92%) saturate(65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
